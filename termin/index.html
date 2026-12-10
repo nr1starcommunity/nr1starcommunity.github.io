@@ -2,12 +2,258 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Copyland · Termin mit Berit & Dorothea</title>
-<meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbzly5NrbVMVgbEVgUyQCwcp2yTW9wGicDcJ0sOjxm_LyD8o_zMeG3aicnJsie5GgEe4NQ/exec">
-<script>location.replace("https://script.google.com/macros/s/AKfycbzly5NrbVMVgbEVgUyQCwcp2yTW9wGicDcJ0sOjxm_LyD8o_zMeG3aicnJsie5GgEe4NQ/exec");</script>
+<title>Copyland · Termin mit Berit &amp; Dorothea</title>
+<style>
+  :root { --sea:#055749; --copper:#AE7A38; --janna:#F4E7D7; --gold:#FCCD6D; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; background:var(--janna); color:#1d2b28; }
+  .wrap { max-width:640px; margin:0 auto; padding:32px 20px 60px; }
+  h1 { color:var(--sea); font-size:28px; margin:0 0 6px; }
+  p.sub { margin:0 0 28px; font-family: system-ui, sans-serif; font-size:15px; color:#4a5753; }
+  h2 { font-size:16px; font-family: system-ui, sans-serif; text-transform:uppercase; letter-spacing:.08em; color:var(--copper); margin:28px 0 10px; }
+  .arten, .slots { display:flex; flex-wrap:wrap; gap:8px; }
+  button.chip { font-family: system-ui, sans-serif; font-size:15px; border:1.5px solid var(--sea); background:#fff; color:var(--sea); border-radius:999px; padding:9px 16px; cursor:pointer; }
+  button.chip.on { background:var(--sea); color:#fff; }
+  .tag { font-family: system-ui, sans-serif; font-weight:600; margin:16px 0 6px; font-size:14px; }
+  label { display:block; font-family: system-ui, sans-serif; font-size:14px; margin:14px 0 4px; }
+  input, textarea, select { width:100%; font-size:16px; padding:10px 12px; border:1.5px solid #cdbfae; border-radius:10px; background:#fff; font-family: system-ui, sans-serif; }
+  .go { margin-top:22px; width:100%; background:var(--gold); color:#1d2b28; border:0; border-radius:12px; padding:14px; font-size:17px; font-weight:700; cursor:pointer; font-family: system-ui, sans-serif; }
+  .go:disabled { opacity:.5; cursor:default; }
+  .hint { font-family: system-ui, sans-serif; font-size:14px; color:#4a5753; }
+  .box { background:#fff; border-left:5px solid var(--sea); border-radius:12px; padding:20px; font-family: system-ui, sans-serif; }
+  .err { color:#9b2c2c; font-family: system-ui, sans-serif; font-size:14px; margin-top:10px; }
+  .kal { background:#fff; border-radius:16px; padding:18px; font-family: system-ui, sans-serif; box-shadow:0 1px 3px rgba(5,87,73,.08); }
+  .kal-kopf { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .kal-kopf b { color:var(--sea); font-size:17px; }
+  .kal-nav { border:0; background:none; font-size:22px; color:var(--sea); cursor:pointer; width:36px; height:36px; border-radius:50%; }
+  .kal-nav:disabled { color:#ccc; cursor:default; }
+  .kal-nav:not(:disabled):hover { background:var(--janna); }
+  .kal-grid { display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; text-align:center; }
+  .kal-wt { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--copper); padding-bottom:4px; }
+  .kal-tag { aspect-ratio:1; width:100%; max-width:46px; margin:0 auto; display:flex; align-items:center; justify-content:center; border-radius:50%; font-size:15px; color:#b9b2a8; border:0; background:none; }
+  button.kal-tag.frei { color:var(--sea); font-weight:700; background:#e7f0ed; cursor:pointer; }
+  button.kal-tag.frei:hover { background:#d3e6e0; }
+  button.kal-tag.on, button.kal-tag.on:hover { background:var(--sea); color:#fff; }
+  .kal-zeiten { margin-top:16px; }
+  a { color:var(--sea); font-weight:600; }
+  .arten { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; }
+  button.art { display:flex; flex-direction:column; justify-content:flex-start; text-align:left; background:#fff; border:1.5px solid #d8cdbf; border-radius:14px; padding:14px 16px; cursor:pointer; font-family: system-ui, sans-serif; color:#1d2b28; }
+  button.art:hover { border-color:var(--sea); }
+  button.art.on { border-color:var(--sea); box-shadow:0 0 0 2px var(--sea) inset; }
+  .art-kopf { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:6px; }
+  .art-kopf b { color:var(--sea); font-size:16px; }
+  .art-dauer { font-size:13px; color:var(--copper); white-space:nowrap; }
+  .art p { margin:0; font-size:14px; line-height:1.45; color:#4a5753; }
+</style>
 </head>
-<body style="font-family:system-ui;background:#F4E7D7;color:#055749;padding:40px">
-Einen Moment, die Terminseite öffnet sich … <a href="https://script.google.com/macros/s/AKfycbzly5NrbVMVgbEVgUyQCwcp2yTW9wGicDcJ0sOjxm_LyD8o_zMeG3aicnJsie5GgEe4NQ/exec">Falls nicht, hier klicken.</a>
+<body>
+<div class="wrap" id="app">
+  <h1>Copyland · Termin mit Berit &amp; Dorothea</h1>
+  <p class="sub">Such dir eine Zeit aus, die dir passt. Du bekommst direkt eine Einladung mit Video-Link in deinen Kalender.</p>
+
+  <h2>1 · Worum geht's?</h2>
+  <div class="arten" id="arten"><span class="hint">Einen Moment …</span></div>
+
+  <div id="schritt2" style="display:none">
+    <h2>2 · Wann passt es dir?</h2>
+    <div id="slots" class="hint">Ich schaue nach freien Zeiten …</div>
+    <p class="hint" id="keinePassende" style="display:none; margin-top:18px">Keine passende Zeit dabei? <a href="#" id="zumWunsch">Schlag uns eine vor</a>.</p>
+  </div>
+
+  <div id="wunsch" style="display:none">
+    <div class="box" style="margin-top:18px">
+      <b id="wunschTitel">Gerade ist bei uns beiden nichts frei.</b>
+      <p style="margin:8px 0 0">Kein Problem. Schreib uns, wann es dir passen würde, und wir melden uns persönlich bei dir.</p>
+    </div>
+    <label>Dein Name</label><input id="wName" autocomplete="name">
+    <label>Deine E-Mail</label><input id="wEmail" type="email" autocomplete="email">
+    <label>Wann würde es dir passen?</label>
+    <textarea id="wWunsch" rows="2" placeholder="z. B. nächste Woche Dienstag oder Donnerstag ab 17 Uhr"></textarea>
+    <label>Willst du bei Copyland mitmachen?</label>
+    <select id="wDabei">
+      <option>Ja, ich bin dabei</option>
+      <option>Erst mal kennenlernen</option>
+      <option>Später, wenn es konkreter ist</option>
+    </select>
+    <label>Magst du uns noch was mitgeben? (optional)</label>
+    <textarea id="wNachricht" rows="3"></textarea>
+    <button class="go" id="wGo">Anfrage senden</button>
+    <div class="err" id="wErr"></div>
+  </div>
+
+  <div id="schritt3" style="display:none">
+    <h2>3 · Kurz zu dir</h2>
+    <label>Dein Name</label><input id="name" autocomplete="name">
+    <label>Deine E-Mail</label><input id="email" type="email" autocomplete="email">
+    <label>Willst du bei Copyland mitmachen?</label>
+    <select id="dabei">
+      <option>Ja, ich bin dabei</option>
+      <option>Erst mal kennenlernen</option>
+      <option>Später, wenn es konkreter ist</option>
+    </select>
+    <label>Magst du uns noch was mitgeben? (optional)</label>
+    <textarea id="nachricht" rows="3"></textarea>
+    <button class="go" id="go">Termin buchen</button>
+    <div class="err" id="err"></div>
+  </div>
+</div>
+
+<script>
+  var API = 'https://script.google.com/macros/s/AKfycbzly5NrbVMVgbEVgUyQCwcp2yTW9wGicDcJ0sOjxm_LyD8o_zMeG3aicnJsie5GgEe4NQ/exec';
+  var wahl = { art:null, start:null };
+  var fmtTag = new Intl.DateTimeFormat('de-DE', { weekday:'long', day:'numeric', month:'long', timeZone:'Europe/Berlin' });
+  var fmtZeit = new Intl.DateTimeFormat('de-DE', { hour:'2-digit', minute:'2-digit', timeZone:'Europe/Berlin' });
+
+  function holen(params){
+    return fetch(API + '?' + new URLSearchParams(params).toString()).then(function(r){ return r.json(); })
+      .then(function(j){ if (!j.ok) throw new Error(j.error); return j.data; });
+  }
+  function senden(daten){
+    return fetch(API, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(daten) })
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if (!j.ok) throw new Error(j.error); return j.data; });
+  }
+  function meldung(e){ return (e && e.message) ? e.message : 'Da ist etwas schiefgegangen. Bitte versuch es gleich noch einmal.'; }
+
+  holen({ action:'arten' }).then(function(arten){
+    var box = document.getElementById('arten'); box.innerHTML = '';
+    arten.forEach(function(a){
+      var b = artKarte(a);
+      b.onclick = function(){ waehleArt(b, a.id); };
+      box.appendChild(b);
+    });
+  }).catch(function(e){ document.getElementById('arten').textContent = meldung(e); });
+
+
+  function artKarte(a){
+    var b = document.createElement('button'); b.className = 'art'; b.dataset.id = a.id;
+    b.innerHTML = '<div class="art-kopf"><b></b><span class="art-dauer"></span></div><p></p>';
+    b.querySelector('b').textContent = a.name;
+    b.querySelector('.art-dauer').textContent = a.minuten + ' Min';
+    b.querySelector('p').textContent = a.beschreibung || '';
+    return b;
+  }
+
+  function waehleArt(b, id){
+    document.querySelectorAll('#arten .art').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on'); wahl.art = id; wahl.start = null;
+    document.getElementById('schritt2').style.display = 'block';
+    document.getElementById('schritt3').style.display = 'none';
+    document.getElementById('wunsch').style.display = 'none';
+    document.getElementById('keinePassende').style.display = 'none';
+    var box = document.getElementById('slots'); box.className = 'hint'; box.textContent = 'Ich schaue nach freien Zeiten …';
+    holen({ action:'slots', art:id }).then(zeigeSlots).catch(function(e){ box.textContent = meldung(e); });
+  }
+
+  var slotsNachTag = {}, kalMonat = null, kalMin = null, kalMax = null, gewaehlterTag = null;
+  var fmtKey = new Intl.DateTimeFormat('en-CA', { timeZone:'Europe/Berlin', year:'numeric', month:'2-digit', day:'2-digit' });
+  var MONATE = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+
+  function zeigeSlots(liste){
+    var box = document.getElementById('slots');
+    box.className = ''; box.innerHTML = '';
+    if (!liste.length) { box.className = 'hint'; zeigeWunsch('Gerade ist bei uns beiden nichts frei.'); return; }
+    document.getElementById('keinePassende').style.display = 'block';
+    slotsNachTag = {};
+    liste.forEach(function(iso){ var k = fmtKey.format(new Date(iso)); (slotsNachTag[k] = slotsNachTag[k] || []).push(iso); });
+    var tage = Object.keys(slotsNachTag).sort();
+    kalMin = tage[0].slice(0,7); kalMax = tage[tage.length-1].slice(0,7);
+    kalMonat = kalMin; gewaehlterTag = null;
+    zeichneKalender();
+  }
+
+  function zeichneKalender(){
+    var box = document.getElementById('slots');
+    var y = +kalMonat.slice(0,4), m = +kalMonat.slice(5,7) - 1;
+    var start = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7;
+    var anzahl = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    var h = '<div class="kal"><div class="kal-kopf">' +
+      '<button class="kal-nav" id="kalZurueck"' + (kalMonat <= kalMin ? ' disabled' : '') + '>‹</button>' +
+      '<b>' + MONATE[m] + ' ' + y + '</b>' +
+      '<button class="kal-nav" id="kalVor"' + (kalMonat >= kalMax ? ' disabled' : '') + '>›</button></div>' +
+      '<div class="kal-grid">';
+    ['Mo','Di','Mi','Do','Fr','Sa','So'].forEach(function(w){ h += '<div class="kal-wt">' + w + '</div>'; });
+    for (var i = 0; i < start; i++) h += '<div></div>';
+    for (var d = 1; d <= anzahl; d++) {
+      var key = kalMonat + '-' + (d < 10 ? '0' + d : d);
+      if (slotsNachTag[key]) h += '<button class="kal-tag frei' + (key === gewaehlterTag ? ' on' : '') + '" data-tag="' + key + '">' + d + '</button>';
+      else h += '<div class="kal-tag">' + d + '</div>';
+    }
+    h += '</div><div class="kal-zeiten" id="kalZeiten"></div></div>';
+    box.innerHTML = h;
+    var z = document.getElementById('kalZurueck'), v = document.getElementById('kalVor');
+    z.onclick = function(){ kalMonat = verschiebe(kalMonat, -1); zeichneKalender(); };
+    v.onclick = function(){ kalMonat = verschiebe(kalMonat, 1); zeichneKalender(); };
+    box.querySelectorAll('button.kal-tag').forEach(function(b){
+      b.onclick = function(){ gewaehlterTag = b.dataset.tag; wahl.start = null; document.getElementById('schritt3').style.display = 'none'; zeichneKalender(); };
+    });
+    if (gewaehlterTag && slotsNachTag[gewaehlterTag]) zeigeZeiten(gewaehlterTag);
+  }
+
+  function verschiebe(ym, n){
+    var y = +ym.slice(0,4), m = +ym.slice(5,7) - 1 + n;
+    y += Math.floor(m / 12); m = ((m % 12) + 12) % 12;
+    return y + '-' + (m < 9 ? '0' : '') + (m + 1);
+  }
+
+  function zeigeZeiten(key){
+    var wrap = document.getElementById('kalZeiten');
+    wrap.innerHTML = '<div class="tag">' + fmtTag.format(new Date(slotsNachTag[key][0])) + '</div>';
+    var reihe = document.createElement('div'); reihe.className = 'slots'; wrap.appendChild(reihe);
+    slotsNachTag[key].forEach(function(iso){
+      var b = document.createElement('button'); b.className = 'chip' + (iso === wahl.start ? ' on' : ''); b.textContent = fmtZeit.format(new Date(iso));
+      b.onclick = function(){
+        reihe.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('on'); });
+        b.classList.add('on'); wahl.start = iso;
+        var w = document.getElementById('wunsch'); if (w) w.style.display = 'none';
+        document.getElementById('schritt3').style.display = 'block';
+        document.getElementById('schritt3').scrollIntoView({ behavior:'smooth', block:'start' });
+      };
+      reihe.appendChild(b);
+    });
+  }
+
+  document.getElementById('go').onclick = function(){
+    var btn = this; btn.disabled = true; btn.textContent = 'Einen Moment …'; document.getElementById('err').textContent = '';
+    senden({ action:'buchen', art: wahl.art, start: wahl.start,
+      name: document.getElementById('name').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      dabei: document.getElementById('dabei').value,
+      nachricht: document.getElementById('nachricht').value.trim()
+    }).then(function(r){
+      var d = new Date(r.start);
+      document.getElementById('app').innerHTML =
+        '<h1>Juhu, der Termin steht. 🎉</h1><div class="box">' +
+        '<p><b>' + fmtTag.format(d) + ', ' + fmtZeit.format(d) + ' Uhr</b></p>' +
+        '<p>Die Einladung mit Video-Link ist gerade an deine E-Mail-Adresse rausgegangen.</p>' +
+        '<p>Wir freuen uns auf dich.<br>Berit &amp; Dorothea</p></div>';
+    }).catch(function(e){ btn.disabled = false; btn.textContent = 'Termin buchen'; document.getElementById('err').textContent = meldung(e); });
+  };
+
+  function zeigeWunsch(titel){
+    document.getElementById('wunschTitel').textContent = titel;
+    document.getElementById('schritt3').style.display = 'none';
+    document.getElementById('wunsch').style.display = 'block';
+  }
+  document.getElementById('zumWunsch').onclick = function(ev){ ev.preventDefault(); zeigeWunsch('Keine passende Zeit dabei?'); };
+
+  document.getElementById('wGo').onclick = function(){
+    var btn = this; btn.disabled = true; btn.textContent = 'Einen Moment …'; document.getElementById('wErr').textContent = '';
+    senden({ action:'anfrage', art: wahl.art,
+      name: document.getElementById('wName').value.trim(),
+      email: document.getElementById('wEmail').value.trim(),
+      wunsch: document.getElementById('wWunsch').value.trim(),
+      dabei: document.getElementById('wDabei').value,
+      nachricht: document.getElementById('wNachricht').value.trim()
+    }).then(function(){
+      document.getElementById('app').innerHTML =
+        '<h1>Danke dir. 💛</h1><div class="box"><p>Deine Anfrage ist bei uns angekommen.</p>' +
+        '<p>Wir melden uns persönlich bei dir, meistens innerhalb von zwei Tagen.</p>' +
+        '<p>Berit &amp; Dorothea</p></div>';
+    }).catch(function(e){ btn.disabled = false; btn.textContent = 'Anfrage senden'; document.getElementById('wErr').textContent = meldung(e); });
+  };
+</script>
 </body>
 </html>
